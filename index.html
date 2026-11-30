@@ -345,7 +345,7 @@ const DAYS = [
   "hay más razones pero como las ponga todas no acabo, te amo"
  ]
 },
-  {
+ {
  title:"Nuestro próximo día juntos",
  clues:[
   ["Pista 1 · La fecha","Será en enero, cuando ya haya pasado la primera parte del mes.","23 de enero"],
@@ -447,8 +447,7 @@ const DAYS = [
  ${vid("IMG_6300_comprimido.mov")}
  <p><strong>Gracias por formar parte de mi historia. Te elegiría una y mil veces</strong></p>`
 }
-];
-const STORAGE_KEY = "calendario_emma_prueba";
+];const STORAGE_KEY = "calendario_emma_progreso";
 let opened = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let reasonList = [];
 let reasonIndex = 0;
@@ -461,10 +460,12 @@ function enterCalendar(){
 }
 
 function getToday(){
- return 24;
+ const now=new Date();
+ if(now.getFullYear()!==2026 || now.getMonth()!==11) return 0;
+ return now.getDate();
 }
 
-function openDay(){
+function renderGrid(){
  const grid=document.getElementById("giftGrid");
  grid.innerHTML="";
  const today=getToday();
@@ -475,7 +476,7 @@ function openDay(){
   button.className="gift";
 
   const isOpened=opened.includes(number);
- const isAvailable=number<=today || isOpened;
+  const isAvailable=number===today || isOpened;
 
   button.disabled=!isAvailable;
   button.innerHTML=`
@@ -571,7 +572,7 @@ function openDay(number){
  const day=DAYS[number-1];
  const today=getToday();
 
- if(number>today && !opened.includes(number)) return;
+ if(number!==today && !opened.includes(number)) return;
 
  saveOpened(number);
 
@@ -1067,7 +1068,7 @@ function runTasks(day,index,answers){
   }
  }]);
 }
-  /* EFECTO DE TEXTO PROGRESIVO DEL DÍA 8 */
+ /* EFECTO DE TEXTO PROGRESIVO DEL DÍA 8 */
 
 function show(title,html,buttons=[]){
  const modal=document.getElementById("modal");

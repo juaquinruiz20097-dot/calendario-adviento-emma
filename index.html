@@ -464,7 +464,7 @@ function getToday(){
  return 24;
 }
 
-function renderGrid(){
+function openDay(){
  const grid=document.getElementById("giftGrid");
  grid.innerHTML="";
  const today=getToday();
@@ -571,7 +571,7 @@ function openDay(number){
  const day=DAYS[number-1];
  const today=getToday();
 
- if(number!==today && !opened.includes(number)) return;
+ if(number>today && !opened.includes(number)) return;
 
  saveOpened(number);
 

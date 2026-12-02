@@ -476,7 +476,7 @@ function renderGrid(){
   button.className="gift";
 
   const isOpened=opened.includes(number);
-  const isAvailable=number===today || isOpened;
+ const isAvailable=number<=today;
 
   button.disabled=!isAvailable;
   button.innerHTML=`
@@ -572,7 +572,7 @@ function openDay(number){
  const day=DAYS[number-1];
  const today=getToday();
 
- if(number!==today && !opened.includes(number)) return;
+if(number>today) return;
 
  saveOpened(number);
 
